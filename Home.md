@@ -16,4 +16,4 @@
 
 ***
 
-问题最后就出在获取jsticket这一步上，获取jsticket需要两个参数，一个是access_token,一个是type,type有两种：jsapi和wx_card。
+问题最后就出在获取jsticket这一步上，获取jsticket需要两个参数，一个是access_token,一个是type,type有两种：jsapi()和wx_card()。后台开发获取了
