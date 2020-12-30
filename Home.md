@@ -1,10 +1,19 @@
-*今天编码出现了签名授权一直不成功的情况
+
+***
+今天编码出现了签名授权一直不成功的情况
+***
+
 1. 在校对了所有的步骤后，发现前端并没有什么问题，最后发现是后台的问题。
 后台获得签名的步骤是，通过微信提供的接口获得access_token，再获得jsapi后，缓存这两个值得到最后的签名signature。以下分别为需要调用的接口：
+
 > 获取access_token:https://api.weixin.qq.com/sns/oauth2/access_token?appid=APPID&secret=SECRET&code=CODE&grant_type=authorization_code
+
 > 获取jsticket:https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=ACCESS_TOKEN&type=jsapi
+
 > 利用jsticket生成signature：
       signature=sha1(sM4AOVdWfPE4DxkXGEs8VMCPGGVi4C3VM0P37wVUCFvkVAy_90u5h9nbSlYy3- 
   SlHhTdfl2fzFy1AOcHKP7qg&noncestr=Wm3WZYTPz0wzccnW&timestamp=1414587457&url=http://mp.weixin.qq.com?params=value)
 
+***
 
+问题最后就出在获取jsticket这一步上，获取jsticket需要两个参数，一个是access_token,一个是type,type有两种：jsapi和wx_card。
