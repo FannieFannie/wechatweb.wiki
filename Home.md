@@ -17,6 +17,9 @@
 ***
 
 #  问题最后就出在获取jsticket这一步上。
-> 获取jsticket需要两个参数，一个是access_token,一个是type。type有两种：jsapi(调用微信内网页调用微信原生功能的JS-SDK接口须使用的签名票据)和wx_card(调用微信卡券接口时签名的临时票据)。
-> 后端开发选择了获取wx_card类型来获取前端用于调用微信JS接口的临时票据，导致计算出错误的签名(signature)。在前端注入权限验证配置时总是验证失败，错误信息是invalid signature。
-> 但是不知道为什么能成功调用地理位置接口wx.getLocation()得到经纬度。
+
+获取jsticket需要两个参数，一个是access_token,一个是type。type有两种：jsapi(调用微信内网页调用微信原生功能的JS-SDK接口须使用的签名票据)和wx_card(调用微信卡券接口时签名的临时票据)。
+
+后端开发选择了获取wx_card类型来获取前端用于调用微信JS接口的临时票据，导致计算出错误的签名(signature)。在前端注入权限验证配置时总是验证失败，错误信息是invalid signature。
+
+但是不知道为什么能成功调用地理位置接口wx.getLocation()得到经纬度。
