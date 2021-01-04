@@ -1,0 +1,1 @@
+Plugin/Preset files are not allowed to export objects, only functions
