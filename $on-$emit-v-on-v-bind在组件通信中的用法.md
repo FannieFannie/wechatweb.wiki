@@ -1,0 +1,1 @@
+$on $emit v-on v-bind在组件通信中的用法
