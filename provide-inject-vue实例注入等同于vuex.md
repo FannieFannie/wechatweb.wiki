@@ -1,0 +1,1 @@
+provide inject vue实例注入等同于vuex
